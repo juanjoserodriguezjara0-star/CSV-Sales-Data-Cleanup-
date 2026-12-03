@@ -1,0 +1,78 @@
+name: Expand verified project archive
+on:
+  push:
+    branches:
+      - main
+permissions:
+  contents: write
+jobs:
+  expand:
+    if: github.event.head_commit.message != 'Expand verified project archive'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Safely extract reviewed project files
+        env:
+          ARCHIVE: csv-sales-data-cleanup_github_ready.zip
+          EXPECTED_ROOT: csv-sales-data-cleanup
+        run: |
+          python - <<'PY'
+          import os
+          import shutil
+          import stat
+          import tempfile
+          import zipfile
+          from pathlib import Path, PurePosixPath
+
+          archive = Path(os.environ["ARCHIVE"])
+          expected_root = os.environ["EXPECTED_ROOT"]
+          workflow = Path(".github/workflows/expand-package.yml")
+
+          if not archive.is_file():
+              raise SystemExit(f"Archive not found: {archive}")
+
+          with zipfile.ZipFile(archive) as zf:
+              if zf.testzip() is not None:
+                  raise SystemExit("ZIP CRC validation failed")
+              total_size = 0
+              for info in zf.infolist():
+                  member = PurePosixPath(info.filename)
+                  if member.is_absolute() or ".." in member.parts or "\\" in info.filename:
+                      raise SystemExit(f"Unsafe ZIP path: {info.filename}")
+                  if not member.parts or member.parts[0] != expected_root:
+                      raise SystemExit(f"Unexpected top-level folder: {info.filename}")
+                  mode = (info.external_attr >> 16) & 0o170000
+                  if mode == stat.S_IFLNK:
+                      raise SystemExit(f"Symbolic links are not permitted: {info.filename}")
+                  total_size += info.file_size
+              if total_size > 20_000_000:
+                  raise SystemExit("Archive exceeds the 20 MB extraction limit")
+
+              with tempfile.TemporaryDirectory() as tmp:
+                  zf.extractall(tmp)
+                  source = Path(tmp) / expected_root
+                  if not source.is_dir():
+                      raise SystemExit("Expected project folder is missing")
+                  for item in source.iterdir():
+                      destination = Path(item.name)
+                      if destination.exists() and not item.is_dir():
+                          raise SystemExit(f"Refusing to overwrite existing file: {destination}")
+                      if item.is_dir():
+                          shutil.copytree(item, destination, dirs_exist_ok=True)
+                      else:
+                          shutil.copy2(item, destination)
+
+          archive.unlink()
+          workflow.unlink()
+          PY
+      - name: Commit expanded project files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No files to publish"
+            exit 1
+          fi
+          git commit -m "Expand verified project archive"
+          git push
