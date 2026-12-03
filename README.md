@@ -4,6 +4,10 @@
 
 A conservative Python utility for cleaning sales CSV files. It preserves all rows and extra columns, flags values that need human review, and never deletes records automatically.
 
+## Related portfolio project
+
+**[Sales Report Automation v1.2.1](https://github.com/juanjoserodriguezjara0-star/Sales-Report-Automation)** — a Python CLI that validates sales CSV files and generates CSV summaries and an HTML report. Its automated test suite also passes in GitHub Actions.
+
 ## What's new in v4.1.1
 
 - **Safer rollback:** if publishing an output fails and restoration also fails, the `.bak` recovery file is retained. The publication error and rollback errors are reported separately, with the exact manual-recovery path.
