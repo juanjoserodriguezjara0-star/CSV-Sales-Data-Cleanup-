@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Generated working outputs and temporary recovery files
+*.tmp
+*.bak
+*_limpio.csv
+*_resumen.csv
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

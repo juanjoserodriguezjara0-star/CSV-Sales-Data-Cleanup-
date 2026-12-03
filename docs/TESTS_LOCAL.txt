@@ -1,0 +1,111 @@
+Limpieza completada. No se eliminó ninguna fila automáticamente.
+Archivo limpio: /tmp/tmpz5_c786p/clean.csv
+Resumen: /tmp/tmpz5_c786p/summary.csv
+- filas_iniciales: 1
+- filas_exportadas: 1
+- filas_en_grupos_posible_duplicado: 0
+- filas_con_email_faltante: 0
+- filas_con_email_formato_invalido: 0
+- filas_con_telefono_faltante: 0
+- filas_con_extension_telefono: 0
+- filas_con_texto_adicional_telefono: 0
+- filas_con_fecha_pendiente: 0
+- filas_con_fecha_ambigua: 0
+- filas_con_fecha_invalida: 0
+- filas_con_fecha_formato_no_admitido: 0
+- filas_con_fecha_anio_dos_digitos_no_admitido: 0
+- filas_con_fecha_pendiente_o_ambigua: 0
+- filas_con_monto_pendiente_o_no_admitido: 0
+- filas_eliminadas_automaticamente: 0
+Limpieza completada. No se eliminó ninguna fila automáticamente.
+Archivo limpio: /tmp/tmpftdgwkwh/ventas_limpio.csv
+Resumen: /tmp/tmpftdgwkwh/ventas_resumen.csv
+- filas_iniciales: 1
+- filas_exportadas: 1
+- filas_en_grupos_posible_duplicado: 0
+- filas_con_email_faltante: 0
+- filas_con_email_formato_invalido: 0
+- filas_con_telefono_faltante: 0
+- filas_con_extension_telefono: 0
+- filas_con_texto_adicional_telefono: 0
+- filas_con_fecha_pendiente: 0
+- filas_con_fecha_ambigua: 0
+- filas_con_fecha_invalida: 0
+- filas_con_fecha_formato_no_admitido: 0
+- filas_con_fecha_anio_dos_digitos_no_admitido: 0
+- filas_con_fecha_pendiente_o_ambigua: 0
+- filas_con_monto_pendiente_o_no_admitido: 0
+- filas_eliminadas_automaticamente: 0
+Limpieza completada. No se eliminó ninguna fila automáticamente.
+Archivo limpio: /tmp/tmpwv2bk0gi/out/clean.csv
+Resumen: /tmp/tmpwv2bk0gi/out/summary.csv
+- filas_iniciales: 1
+- filas_exportadas: 1
+- filas_en_grupos_posible_duplicado: 0
+- filas_con_email_faltante: 0
+- filas_con_email_formato_invalido: 0
+- filas_con_telefono_faltante: 0
+- filas_con_extension_telefono: 0
+- filas_con_texto_adicional_telefono: 0
+- filas_con_fecha_pendiente: 0
+- filas_con_fecha_ambigua: 0
+- filas_con_fecha_invalida: 0
+- filas_con_fecha_formato_no_admitido: 0
+- filas_con_fecha_anio_dos_digitos_no_admitido: 0
+- filas_con_fecha_pendiente_o_ambigua: 0
+- filas_con_monto_pendiente_o_no_admitido: 0
+- filas_eliminadas_automaticamente: 0
+test_ambiguous_date_is_not_guessed (test_limpiar_ventas.CleaningTests.test_ambiguous_date_is_not_guessed) ... ok
+test_ambiguous_decimal_or_mixed_separator_is_flagged (test_limpiar_ventas.CleaningTests.test_ambiguous_decimal_or_mixed_separator_is_flagged) ... ok
+test_amount_decimal_formats_are_supported (test_limpiar_ventas.CleaningTests.test_amount_decimal_formats_are_supported) ... ok
+test_amount_thousands_and_currency_formats_are_supported (test_limpiar_ventas.CleaningTests.test_amount_thousands_and_currency_formats_are_supported) ... ok
+test_blank_or_whitespace_header_is_rejected (test_limpiar_ventas.CleaningTests.test_blank_or_whitespace_header_is_rejected) ... ok
+test_cli_does_not_overwrite_without_permission (test_limpiar_ventas.CleaningTests.test_cli_does_not_overwrite_without_permission) ... Error al procesar el archivo: Ya existen archivos de salida: /tmp/tmplyz3nr1c/ventas_limpio.csv. Usa --overwrite para reemplazarlos.
+ok
+test_cli_original_preservation_flag_writes_raw_columns (test_limpiar_ventas.CleaningTests.test_cli_original_preservation_flag_writes_raw_columns) ... ok
+test_cli_overwrite_requires_explicit_flag (test_limpiar_ventas.CleaningTests.test_cli_overwrite_requires_explicit_flag) ... ok
+test_cli_writes_custom_paths_and_preserves_source (test_limpiar_ventas.CleaningTests.test_cli_writes_custom_paths_and_preserves_source) ... ok
+test_cp1252_encoding_is_supported (test_limpiar_ventas.CleaningTests.test_cp1252_encoding_is_supported) ... ok
+test_currency_codes_without_separators_are_rejected (test_limpiar_ventas.CleaningTests.test_currency_codes_without_separators_are_rejected) ... ok
+test_date_summary_metric_matches_its_name (test_limpiar_ventas.CleaningTests.test_date_summary_metric_matches_its_name) ... ok
+test_duplicate_detection_skips_rows_with_missing_key_fields (test_limpiar_ventas.CleaningTests.test_duplicate_detection_skips_rows_with_missing_key_fields) ... ok
+test_duplicate_headers_are_rejected_case_and_space_insensitive (test_limpiar_ventas.CleaningTests.test_duplicate_headers_are_rejected_case_and_space_insensitive) ... ok
+test_empty_csv_is_rejected_clearly (test_limpiar_ventas.CleaningTests.test_empty_csv_is_rejected_clearly) ... ok
+test_extra_columns_are_preserved (test_limpiar_ventas.CleaningTests.test_extra_columns_are_preserved) ... ok
+test_extra_fields_in_row_are_rejected (test_limpiar_ventas.CleaningTests.test_extra_fields_in_row_are_rejected) ... ok
+test_failed_rollback_preserves_backup_and_reports_both_errors (test_limpiar_ventas.CleaningTests.test_failed_rollback_preserves_backup_and_reports_both_errors) ... ok
+test_header_only_csv_is_valid_and_produces_zero_rows (test_limpiar_ventas.CleaningTests.test_header_only_csv_is_valid_and_produces_zero_rows) ... ok
+test_incomplete_extension_marker_without_digits_is_residual_text (test_limpiar_ventas.CleaningTests.test_incomplete_extension_marker_without_digits_is_residual_text) ... ok
+test_invalid_date_is_flagged (test_limpiar_ventas.CleaningTests.test_invalid_date_is_flagged) ... ok
+test_invalid_email_is_flagged_syntactically (test_limpiar_ventas.CleaningTests.test_invalid_email_is_flagged_syntactically) ... ok
+test_iso_date_is_parsed (test_limpiar_ventas.CleaningTests.test_iso_date_is_parsed) ... ok
+test_iso_timestamp_with_time_and_timezone_is_parsed_to_date (test_limpiar_ventas.CleaningTests.test_iso_timestamp_with_time_and_timezone_is_parsed_to_date) ... ok
+test_large_decimal_amount_preserves_all_significant_digits (test_limpiar_ventas.CleaningTests.test_large_decimal_amount_preserves_all_significant_digits) ... ok
+test_missing_required_headers_are_rejected (test_limpiar_ventas.CleaningTests.test_missing_required_headers_are_rejected) ... ok
+test_multiple_warnings_are_preserved (test_limpiar_ventas.CleaningTests.test_multiple_warnings_are_preserved) ... ok
+test_normalizes_without_changing_name_or_product_case (test_limpiar_ventas.CleaningTests.test_normalizes_without_changing_name_or_product_case) ... ok
+test_original_values_can_be_preserved_optionally (test_limpiar_ventas.CleaningTests.test_original_values_can_be_preserved_optionally) ... ok
+test_output_directory_is_rejected_before_write (test_limpiar_ventas.CleaningTests.test_output_directory_is_rejected_before_write) ... ok
+test_parenthesized_negative_is_flagged (test_limpiar_ventas.CleaningTests.test_parenthesized_negative_is_flagged) ... ok
+test_phone_extension_is_not_concatenated_and_is_flagged (test_limpiar_ventas.CleaningTests.test_phone_extension_is_not_concatenated_and_is_flagged) ... ok
+test_phone_extensions_with_hyphens_or_trailing_text_are_not_concatenated (test_limpiar_ventas.CleaningTests.test_phone_extensions_with_hyphens_or_trailing_text_are_not_concatenated) ... ok
+test_phone_residual_text_is_flagged (test_limpiar_ventas.CleaningTests.test_phone_residual_text_is_flagged) ... ok
+test_positive_sign_is_not_silently_removed (test_limpiar_ventas.CleaningTests.test_positive_sign_is_not_silently_removed) ... ok
+test_possible_duplicates_are_flagged_not_deleted (test_limpiar_ventas.CleaningTests.test_possible_duplicates_are_flagged_not_deleted) ... ok
+test_required_headers_with_surrounding_spaces_are_normalized (test_limpiar_ventas.CleaningTests.test_required_headers_with_surrounding_spaces_are_normalized) ... ok
+test_reserved_output_header_is_rejected (test_limpiar_ventas.CleaningTests.test_reserved_output_header_is_rejected) ... ok
+test_rollback_reports_new_output_when_unlink_fails (test_limpiar_ventas.CleaningTests.test_rollback_reports_new_output_when_unlink_fails) ... ok
+test_semicolon_delimiter_is_supported_explicitly (test_limpiar_ventas.CleaningTests.test_semicolon_delimiter_is_supported_explicitly) ... ok
+test_short_rows_are_rejected (test_limpiar_ventas.CleaningTests.test_short_rows_are_rejected) ... ok
+test_signed_negative_is_flagged (test_limpiar_ventas.CleaningTests.test_signed_negative_is_flagged) ... ok
+test_transaction_removes_newly_created_first_output_on_rollback (test_limpiar_ventas.CleaningTests.test_transaction_removes_newly_created_first_output_on_rollback) ... ok
+test_transactional_write_restores_previous_outputs_if_second_replace_fails (test_limpiar_ventas.CleaningTests.test_transactional_write_restores_previous_outputs_if_second_replace_fails) ... ok
+test_two_digit_year_is_rejected_explicitly (test_limpiar_ventas.CleaningTests.test_two_digit_year_is_rejected_explicitly) ... ok
+test_unambiguous_day_first_date_is_parsed (test_limpiar_ventas.CleaningTests.test_unambiguous_day_first_date_is_parsed) ... ok
+test_utf8_bom_is_supported (test_limpiar_ventas.CleaningTests.test_utf8_bom_is_supported) ... ok
+test_valid_email_is_not_claimed_to_be_deliverable (test_limpiar_ventas.CleaningTests.test_valid_email_is_not_claimed_to_be_deliverable) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.032s
+
+OK

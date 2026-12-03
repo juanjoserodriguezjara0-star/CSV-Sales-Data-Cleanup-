@@ -1,0 +1,7 @@
+﻿id_venta,cliente,email,telefono,fecha,monto,producto,cliente_original,email_original,telefono_original,producto_original,estado_revision
+101,juan perez,juan.perez@gmail.com,3001234567,2026-11-01,45000,Teclado,  juan perez ,JUAN.PEREZ@GMAIL.COM,300-123-4567,Teclado,REVISAR_POSIBLE_DUPLICADO
+102,Juan Pérez,juan.perez@gmail.com,3001234567,2026-11-01,45000,Teclado,Juan Pérez,juan.perez@gmail.com,300 123 4567,Teclado,REVISAR_POSIBLE_DUPLICADO
+103,maria gomez,maria@empresa.co,,2026-11-02,120500,Monitor,maria gomez,Maria@Empresa.co,,Monitor,TELEFONO_FALTANTE|REVISAR_POSIBLE_DUPLICADO
+104,CARLOS RUIZ,carlos@mail.com,3119876543,2026-11-03,,Mouse,  CARLOS RUIZ,carlos@mail.com,3119876543,Mouse,MONTO_NEGATIVO_NO_ADMITIDO
+105,maria gomez,maria@empresa.co,3205551122,2026-11-02,120500,Monitor,maria gomez,maria@empresa.co,3205551122,Monitor,REVISAR_POSIBLE_DUPLICADO
+106,Ana Torres,,3154448899,2026-11-14,80000,Audifonos,Ana Torres,,315-444-8899,Audifonos,EMAIL_FALTANTE

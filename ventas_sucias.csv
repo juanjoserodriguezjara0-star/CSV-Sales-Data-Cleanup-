@@ -1,0 +1,7 @@
+id_venta,cliente,email,telefono,fecha,monto,producto
+101,"  juan perez ",JUAN.PEREZ@GMAIL.COM,300-123-4567,2026-11-01,"$45.000",Teclado
+102,Juan Pérez,juan.perez@gmail.com,300 123 4567,2026-11-01,45000,Teclado
+103,maria gomez,Maria@Empresa.co,,2026-11-02,"$120.500",Monitor
+104,"  CARLOS RUIZ",carlos@mail.com,3119876543,2026-11-03,"($45.000)",Mouse
+105,maria gomez,maria@empresa.co,3205551122,2026-11-02,"$120.500",Monitor
+106,Ana Torres,,315-444-8899,14/11/2026,80000,Audifonos

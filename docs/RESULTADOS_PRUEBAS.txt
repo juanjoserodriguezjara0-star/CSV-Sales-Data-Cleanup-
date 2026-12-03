@@ -1,0 +1,38 @@
+CSV Sales Data Cleanup v4.1.1 — resultados de validación
+Fecha: 2026-12-03
+
+Pruebas automatizadas
+Comando: python -m unittest discover -s tests -v
+Resultado real: Ran 48 tests — OK (48/48; 0 fallidas).
+
+Compilación
+Comando: python -m py_compile limpiar_ventas.py tests/test_limpiar_ventas.py
+Resultado: correcta.
+
+Ejecución de muestra
+Comando:
+python limpiar_ventas.py ventas_sucias.csv --output <temporal>/ventas_limpias.csv --summary <temporal>/resumen.csv --preserve-originals
+Resultado observado:
+- Filas iniciales: 6
+- Filas exportadas: 6
+- Filas en grupos de posibles duplicados: 4
+- Correos faltantes: 1
+- Teléfonos faltantes: 1
+- Fechas pendientes o ambiguas: 0
+- Importes pendientes o no admitidos: 1
+- Filas eliminadas automáticamente: 0
+
+Integridad del CSV de muestra
+SHA-256 antes y después de la ejecución:
+6ebbbdcfd07a07e4d8081067f0a04f27295fe6b9f8cecfa4d8a51530b7ae729b
+Resultado: idéntico; el CSV de entrada no fue modificado.
+
+Caso límite añadido
+Entrada: 300123 ext
+Esperado y probado: número principal 300123; incidencia TELEFONO_TEXTO_ADICIONAL; no se afirma que exista una extensión completa.
+
+Alcance y limitaciones
+- Heurística de duplicados: exige email, fecha, producto y monto no vacíos. Esto puede omitir coincidencias con campos ausentes; nunca elimina filas automáticamente.
+- Un marcador de extensión sin dígitos se trata como texto adicional.
+- CSV exclusivamente; XLSX no está incluido.
+- No se ha validado con datos de clientes en producción.

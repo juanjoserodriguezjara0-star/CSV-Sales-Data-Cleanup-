@@ -1,0 +1,17 @@
+﻿metrica,valor
+filas_iniciales,6
+filas_exportadas,6
+filas_en_grupos_posible_duplicado,4
+filas_con_email_faltante,1
+filas_con_email_formato_invalido,0
+filas_con_telefono_faltante,1
+filas_con_extension_telefono,0
+filas_con_texto_adicional_telefono,0
+filas_con_fecha_pendiente,0
+filas_con_fecha_ambigua,0
+filas_con_fecha_invalida,0
+filas_con_fecha_formato_no_admitido,0
+filas_con_fecha_anio_dos_digitos_no_admitido,0
+filas_con_fecha_pendiente_o_ambigua,0
+filas_con_monto_pendiente_o_no_admitido,1
+filas_eliminadas_automaticamente,0
