@@ -4,6 +4,10 @@
 
 Herramienta conservadora en Python para limpiar archivos CSV de ventas. Conserva todas las filas, preserva columnas adicionales y marca valores que requieren revisión humana. No elimina registros automáticamente.
 
+## Otro proyecto del portafolio
+
+**[Sales Report Automation v1.2.1](https://github.com/juanjoserodriguezjara0-star/Sales-Report-Automation)** — una herramienta CLI en Python que valida archivos CSV de ventas y genera resúmenes CSV y un reporte HTML. Su suite de pruebas también se ejecuta correctamente en GitHub Actions.
+
 ## Novedades de v4.1.1
 
 - **Rollback seguro:** si falla la publicación de una salida y también falla la restauración, el respaldo `.bak` se conserva. El error de publicación y los errores del rollback se informan por separado, junto con la ruta exacta para recuperación manual.
