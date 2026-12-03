@@ -26,7 +26,7 @@ jobs:
 
           archive = Path(os.environ["ARCHIVE"])
           expected_root = os.environ["EXPECTED_ROOT"]
-          workflow = Path(".github/workflows/expand-package.yml")
+          skipped_workflow = PurePosixPath(".github/workflows/tests.yml")
 
           if not archive.is_file():
               raise SystemExit(f"Archive not found: {archive}")
@@ -53,17 +53,19 @@ jobs:
                   source = Path(tmp) / expected_root
                   if not source.is_dir():
                       raise SystemExit("Expected project folder is missing")
-                  for item in source.iterdir():
-                      destination = Path(item.name)
-                      if destination.exists() and not item.is_dir():
+                  for item in source.rglob("*"):
+                      if not item.is_file():
+                          continue
+                      relative = item.relative_to(source)
+                      if PurePosixPath(relative.as_posix()) == skipped_workflow:
+                          continue
+                      destination = Path(relative.as_posix())
+                      destination.parent.mkdir(parents=True, exist_ok=True)
+                      if destination.exists():
                           raise SystemExit(f"Refusing to overwrite existing file: {destination}")
-                      if item.is_dir():
-                          shutil.copytree(item, destination, dirs_exist_ok=True)
-                      else:
-                          shutil.copy2(item, destination)
+                      shutil.copy2(item, destination)
 
           archive.unlink()
-          workflow.unlink()
           PY
       - name: Commit expanded project files
         run: |
